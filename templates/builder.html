@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Builder - AI Resume Builder{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="display-6 fw-bold">
+                    <i class="fas fa-magic me-2 text-primary"></i>AI Resume Builder
+                </h1>
+                <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Steps -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Template</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Personal Info</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Experience</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Education</div>
+                </div>
+                <div class="step" data-step="5">
+                    <div class="step-number">5</div>
+                    <div class="step-label">Skills & Projects</div>
+                </div>
+                <div class="step" data-step="6">
+                    <div class="step-number">6</div>
+                    <div class="step-label">Generate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form id="resumeForm">
+        <!-- Step 1: Template Selection -->
+        <div class="step-content active" id="step-1">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-palette me-2"></i>Choose Your Template</h4>
+                    <p class="text-muted mb-0">Select a professional template optimized for ATS systems</p>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4" id="templateGrid">
+                        <!-- Templates will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Personal Information -->
+        <div class="step-content" id="step-2">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-user me-2"></i>Personal Information</h4>
+                    <p class="text-muted mb-0">Enter your basic contact details</p>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" name="fullName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" name="phone" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Location</label>
+                            <input type="text" class="form-control" name="location" placeholder="City, State">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">LinkedIn Profile</label>
+                            <input type="url" class="form-control" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Portfolio/Website</label>
+                            <input type="url" class="form-control" name="portfolio" placeholder="https://yourportfolio.com">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Professional Summary</label>
+                            <textarea class="form-control" name="summary" rows="4" placeholder="Brief summary of your professional background and career objectives..."></textarea>
+                            <div class="form-text">
+                                <i class="fas fa-lightbulb text-warning"></i>
+                                AI Tip: Include 2-3 sentences highlighting your key skills and achievements
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Experience -->
+        <div class="step-content" id="step-3">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4><i class="fas fa-briefcase me-2"></i>Work Experience</h4>
+                        <p class="text-muted mb-0">Add your professional work history</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="addExperience()">
+                        <i class="fas fa-plus me-2"></i>Add Experience
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="experienceContainer">
+                        <!-- Experience items will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Education -->
+        <div class="step-content" id="step-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4><i class="fas fa-graduation-cap me-2"></i>Education</h4>
+                        <p class="text-muted mb-0">Add your educational background</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="addEducation()">
+                        <i class="fas fa-plus me-2"></i>Add Education
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="educationContainer">
+                        <!-- Education items will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Skills & Projects -->
+        <div class="step-content" id="step-5">
+            <div class="row g-4">
+                <!-- Skills -->
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5><i class="fas fa-cogs me-2"></i>Skills</h5>
+                                <p class="text-muted mb-0 small">Add your technical and soft skills</p>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-primary" onclick="addSkill()">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="skillsContainer">
+                                <!-- Skills will be added here -->
+                            </div>
+                            <div class="mt-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-robot text-primary"></i>
+                                    AI will analyze your skills for market relevance
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5><i class="fas fa-project-diagram me-2"></i>Projects</h5>
+                                <p class="text-muted mb-0 small">Showcase your notable projects</p>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-primary" onclick="addProject()">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div id="projectsContainer">
+                                <!-- Projects will be added here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 6: Generate -->
+        <div class="step-content" id="step-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-rocket me-2"></i>Generate Your Resume</h4>
+                    <p class="text-muted mb-0">Review and generate your professional resume</p>
+                </div>
+                <div class="card-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-file-pdf display-1 text-primary mb-3"></i>
+                        <h5>Ready to Generate Your Resume?</h5>
+                        <p class="text-muted">Your resume will be generated using AI-optimized formatting for maximum ATS compatibility.</p>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <button type="button" class="btn btn-success btn-lg" onclick="generateResume()">
+                            <i class="fas fa-download me-2"></i>Generate & Download PDF
+                        </button>
+                        <button type="button" class="btn btn-outline-primary btn-lg" onclick="previewResume()">
+                            <i class="fas fa-eye me-2"></i>Preview Resume
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <small class="text-muted">
+                            <i class="fas fa-shield-alt text-success"></i>
+                            Your data is processed securely and stored locally
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- Navigation Buttons -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-secondary" id="prevBtn" onclick="changeStep(-1)" style="display: none;">
+                    <i class="fas fa-arrow-left me-2"></i>Previous
+                </button>
+                <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">
+                    Next<i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-4">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5>Generating Your Resume...</h5>
+                <p class="text-muted mb-0">AI is optimizing your content for maximum impact</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/builder.js') }}"></script>
+{% endblock %}

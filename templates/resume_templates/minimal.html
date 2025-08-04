@@ -1,0 +1,150 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>{{ personal_info.fullName }} - Resume</title>
+            <style>
+                @page {
+                    size: A4;
+                    margin: 0.75in;
+                }
+                body {
+                    font-family: 'Arial', sans-serif;
+                    line-height: 1.5;
+                    color: #000;
+                    margin: 0;
+                    padding: 0;
+                }
+                .header {
+                    text-align: center;
+                    border-bottom: 2px solid #000;
+                    padding-bottom: 20px;
+                    margin-bottom: 30px;
+                }
+                .header h1 {
+                    margin: 0;
+                    font-size: 28px;
+                    font-weight: bold;
+                    text-transform: uppercase;
+                }
+                .header .contact {
+                    margin-top: 10px;
+                    font-size: 12px;
+                }
+                .section {
+                    margin-bottom: 25px;
+                }
+                .section-title {
+                    font-size: 16px;
+                    font-weight: bold;
+                    text-transform: uppercase;
+                    border-bottom: 1px solid #000;
+                    padding-bottom: 3px;
+                    margin-bottom: 15px;
+                }
+                .experience-item, .education-item, .project-item {
+                    margin-bottom: 15px;
+                }
+                .item-title {
+                    font-weight: bold;
+                    font-size: 14px;
+                }
+                .item-subtitle {
+                    font-style: italic;
+                    margin-bottom: 5px;
+                    font-size: 12px;
+                }
+                .item-description {
+                    margin-top: 5px;
+                    text-align: justify;
+                    font-size: 12px;
+                }
+                .skills-list {
+                    font-size: 12px;
+                    line-height: 1.6;
+                }
+                .summary {
+                    text-align: justify;
+                    margin-bottom: 25px;
+                    font-size: 12px;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <h1>{{ personal_info.fullName }}</h1>
+                <div class="contact">
+                    {% if personal_info.email %}{{ personal_info.email }}{% endif %}
+                    {% if personal_info.phone %} • {{ personal_info.phone }}{% endif %}
+                    {% if personal_info.location %} • {{ personal_info.location }}{% endif %}
+                    {% if personal_info.linkedin %}<br>{{ personal_info.linkedin }}{% endif %}
+                    {% if personal_info.portfolio %} • {{ personal_info.portfolio }}{% endif %}
+                </div>
+            </div>
+            
+            {% if personal_info.summary %}
+            <div class="section">
+                <div class="section-title">Professional Summary</div>
+                <div class="summary">{{ personal_info.summary }}</div>
+            </div>
+            {% endif %}
+            
+            {% if experience %}
+            <div class="section">
+                <div class="section-title">Professional Experience</div>
+                {% for exp in experience %}
+                <div class="experience-item">
+                    <div class="item-title">{{ exp.position }}, {{ exp.company }}</div>
+                    <div class="item-subtitle">{{ exp.startDate }} - {{ exp.endDate if not exp.current else 'Present' }}</div>
+                    {% if exp.description %}
+                    <div class="item-description">{{ exp.description }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            {% if education %}
+            <div class="section">
+                <div class="section-title">Education</div>
+                {% for edu in education %}
+                <div class="education-item">
+                    <div class="item-title">{{ edu.degree }}{% if edu.field %} in {{ edu.field }}{% endif %}</div>
+                    <div class="item-subtitle">{{ edu.institution }}{% if edu.graduationYear %}, {{ edu.graduationYear }}{% endif %}{% if edu.gpa %} | GPA: {{ edu.gpa }}{% endif %}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            {% if projects %}
+            <div class="section">
+                <div class="section-title">Projects</div>
+                {% for project in projects %}
+                <div class="project-item">
+                    <div class="item-title">{{ project.title }}</div>
+                    {% if project.technologies %}
+                    <div class="item-subtitle">{{ project.technologies }}</div>
+                    {% endif %}
+                    {% if project.description %}
+                    <div class="item-description">{{ project.description }}</div>
+                    {% endif %}
+                    {% if project.link %}
+                    <div class="item-description">{{ project.link }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            {% if skills %}
+            <div class="section">
+                <div class="section-title">Skills</div>
+                <div class="skills-list">
+                    {{ skills | join(', ') }}
+                </div>
+            </div>
+            {% endif %}
+        </body>
+        </html>
+        

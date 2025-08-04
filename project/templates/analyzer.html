@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Analyzer - AI Resume Builder{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="display-6 fw-bold">
+                    <i class="fas fa-chart-line me-2 text-success"></i>AI Resume Analyzer
+                </h1>
+                <a href="{{ url_for('home') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="row mb-4" id="uploadSection">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-upload me-2"></i>Upload Your Resume</h4>
+                    <p class="text-muted mb-0">Upload your resume for AI-powered analysis</p>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="upload-area" id="uploadArea">
+                                <div class="text-center py-5">
+                                    <i class="fas fa-cloud-upload-alt display-1 text-muted mb-3"></i>
+                                    <h5>Drag & Drop Your Resume Here</h5>
+                                    <p class="text-muted">or click to browse files</p>
+                                    <input type="file" id="resumeFile" accept=".pdf,.doc,.docx,.txt" style="display: none;">
+                                    <button type="button" class="btn btn-primary" onclick="document.getElementById('resumeFile').click()">
+                                        <i class="fas fa-folder-open me-2"></i>Choose File
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle"></i>
+                                    Supported formats: PDF, DOC, DOCX, TXT (Max size: 16MB)
+                                </small>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="bg-light rounded p-4">
+                                <h6><i class="fas fa-robot text-primary me-2"></i>AI Analysis Features</h6>
+                                <ul class="list-unstyled mb-0">
+                                    <li><i class="fas fa-check text-success me-2"></i>ATS Compatibility Score</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Keyword Optimization</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Skills Gap Analysis</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Sentiment Analysis</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Course Recommendations</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Industry Benchmarking</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analysis Results Section -->
+    <div id="analysisResults" style="display: none;">
+        <!-- ATS Score Card -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body text-center py-5">
+                        <h3 class="mb-4">ATS Compatibility Score</h3>
+                        <div class="position-relative d-inline-block">
+                            <canvas id="scoreChart" width="200" height="200"></canvas>
+                            <div class="position-absolute top-50 start-50 translate-middle">
+                                <h2 class="mb-0" id="atsScore">0</h2>
+                                <small class="text-muted">out of 100</small>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-muted" id="scoreDescription">Analyzing your resume...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Details -->
+        <div class="row g-4 mb-4">
+            <!-- Strengths -->
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-thumbs-up me-2"></i>Strengths</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="strengthsList">
+                            <!-- Strengths will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Areas for Improvement -->
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header bg-warning text-white">
+                        <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Areas for Improvement</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="improvementsList">
+                            <!-- Improvements will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Analysis -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-cogs me-2"></i>Skills Gap Analysis</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <h6>Missing Skills</h6>
+                                <div id="missingSkills">
+                                    <!-- Missing skills will be populated here -->
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <h6>Keyword Density</h6>
+                                <div id="keywordAnalysis">
+                                    <!-- Keyword analysis will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Recommendations -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Recommended Learning Resources</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3" id="courseRecommendations">
+                            <!-- Course recommendations will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sentiment Analysis -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-smile me-2"></i>Sentiment Analysis</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="sentimentAnalysis">
+                            <!-- Sentiment analysis will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Items -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <h5><i class="fas fa-tasks me-2"></i>Next Steps</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Immediate Actions:</h6>
+                                <ul class="mb-0">
+                                    <li>Update resume with suggested improvements</li>
+                                    <li>Add missing keywords relevant to your target roles</li>
+                                    <li>Optimize formatting for better ATS parsing</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Long-term Development:</h6>
+                                <ul class="mb-0">
+                                    <li>Complete recommended skill-building courses</li>
+                                    <li>Update LinkedIn profile with new skills</li>
+                                    <li>Consider additional certifications in your field</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="analysisModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-4">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h5>Analyzing Your Resume...</h5>
+                <p class="text-muted mb-0">AI is processing your content using advanced NLP techniques</p>
+                <div class="progress mt-3">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" id="analysisProgress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/analyzer.js') }}"></script>
+{% endblock %}

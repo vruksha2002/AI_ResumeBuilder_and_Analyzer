@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Resume Builder</h3>
+            </div>
+            <div class="card-body">
+                <form id="resumeBuilderForm">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="tel" class="form-control" id="phone" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Education</label>
+                        <div id="educationContainer">
+                            <div class="education-item">
+                                <input type="text" class="form-control mb-2" placeholder="Degree">
+                                <input type="text" class="form-control mb-2" placeholder="Institution">
+                                <input type="text" class="form-control" placeholder="Year">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary btn-sm" onclick="addEducation()">Add Education</button>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Work Experience</label>
+                        <div id="experienceContainer">
+                            <div class="experience-item">
+                                <input type="text" class="form-control mb-2" placeholder="Position">
+                                <input type="text" class="form-control mb-2" placeholder="Company">
+                                <input type="text" class="form-control" placeholder="Duration">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary btn-sm" onclick="addExperience()">Add Experience</button>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="skills" class="form-label">Skills</label>
+                        <textarea class="form-control" id="skills" rows="3" placeholder="Enter skills separated by commas"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Projects</label>
+                        <textarea class="form-control" id="projects" rows="3" placeholder="List your projects"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Template</label>
+                        <select class="form-select" id="template">
+                            <option value="template1">Professional Template</option>
+                            <option value="template2">Modern Template</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Generate Resume</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3>Resume Analyzer</h3>
+            </div>
+            <div class="card-body">
+                <form id="resumeAnalyzerForm">
+                    <div class="mb-3">
+                        <label for="resumeFile" class="form-label">Upload Resume</label>
+                        <input type="file" class="form-control" id="resumeFile" accept=".pdf,.docx" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Analyze Resume</button>
+                </form>
+
+                <div id="analysisResults" class="mt-4" style="display: none;">
+                    <h4>Analysis Results</h4>
+                    <div class="mb-3">
+                        <label class="form-label">Resume Score</label>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" id="scoreBar" style="width: 0%"></div>
+                        </div>
+                        <span id="scoreText"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Missing Skills</label>
+                        <ul id="missingSkillsList"></ul>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Learning Resources</label>
+                        <div id="learningResources"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
